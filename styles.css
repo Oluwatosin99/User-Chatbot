@@ -1,0 +1,694 @@
+  .contentheader {
+    padding: 4px;
+    text-align: left;
+    background: white;
+    color: black;
+    font-size: 10px;
+    width: 74.5%;
+    height: 70px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    margin-left: 350px;
+    margin-right: 400px;
+    z-index: 1;
+    border-left-style: solid;
+    border-left-width: 1px;
+    border-left-color: lightgray;
+    
+  }
+
+  body {
+    margin: 0;
+    font-family: "Raleway", sans-serif;
+    background-color: rgb(229, 239, 246);
+  }
+
+  .sidebar {
+    margin: 0;
+    padding: 0;
+    width: 350px;
+    background-color: white;
+    position: fixed;
+    height: 100%;
+    overflow: auto;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 0;
+  }
+
+  .tablinks {
+    display: block;
+    color: lightslategray;
+    padding: 28px;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+    background-color: white;
+    border-style: solid;
+    border-color: lightgrey;
+    margin-top: 10px;
+    font-size: 15px;
+    height: 20px;
+    width: 95%;
+    text-align: left; 
+    transition: background-color 0.3s, color 0.3s;
+    padding-bottom: 29px;
+  }
+
+  .button-text {
+    position: relative;
+    top: -10px;
+    left: -5px;
+  }
+  .tablinks.active {
+    background-color: #0474ea;
+    color: white;
+  }
+
+  .tablinks:hover:not(.active) {
+    background-color: #0474ea;
+    color: white;
+  }
+
+  div.content {
+    margin-left: 335px;
+    padding: 1px 16px;
+    height: fit-content;
+    background-color: rgb(229, 239, 246);
+  }
+
+  @media screen and (max-width: 700px) {
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: relative;
+    }
+    .sidebar a {float: left;}
+    div.content {margin-left: 0;}
+  }
+
+  @media screen and (max-width: 400px) {
+    .sidebar a {
+      text-align: center;
+      float: none;
+    }
+  }
+
+  .button {
+    position: relative;
+    background-color: #0474ea;
+    border: none;
+    font-size: 17px;
+    color: #FFFFFF;
+    padding: 13px;
+    padding-right: 9px;
+    width: 320px;
+    text-align: center;
+    -webkit-transition-duration: 0.4s; /* Safari */
+    transition-duration: 0.4s;
+    text-decoration: none;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+
+  .button:after {
+    content: "";
+    background: #90EE90;
+    display: block;
+    position: absolute;
+    padding-top: 300%;
+    padding-left: 350%;
+    margin-left: -20px!important;
+    margin-top: -120%;
+    opacity: 0;
+    transition: all 0.8s
+  }
+
+  .button:active:after {
+    padding: 0;
+    margin: 0;
+    opacity: 1;
+    transition: 0s
+  }
+
+  .sidebarheader {
+    padding: 12px;
+    text-align: left;
+    background: #FFFFFF;
+    color: black;
+    font-size: 10px;
+    border-bottom-style: solid;
+    border-width: small;
+    border-color: lightgray;
+  }
+
+  div.contentheader h1 {
+    font-size: 20px;
+    color: #0474ea;
+    margin-top: -5px;
+    margin-block-start: 0.5em;
+    margin-block-end: 1em;
+    margin-bottom: 1px;
+    margin-left: 10px;
+  }
+
+  div.contentheader h3 {
+    font-size: 15px;
+    color: #555;
+    margin-top: auto;
+    margin-left: 10px;
+  } 
+
+  .search-container {
+    padding: 20px;
+    font-size: 24px;
+    background-color: white;
+    margin-top: -490px;
+    margin-bottom: 1px;
+    margin-left: 351px;
+    width: 100%;
+    position: fixed;
+    top:1070px;
+    left: 0.1px;
+    z-index: 1;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .search-container input[type=text] {
+    width: 63%;
+    padding: 10px;
+    border: none;
+    font-size: 17px;
+    border-radius: 10px;
+    margin-top: -3px;
+    border-style: solid;
+    border-color: lightblue;
+    border-width: 1px;
+    margin-right: 10px;
+  }
+
+  .search {
+    background-color: #0474ea;
+    border: none;
+    color: white;
+    width: 4%;
+    padding:10px;
+    font-size: 17px;
+    cursor: pointer;
+    border-radius: 10px;
+    margin-left: -10px;
+  }
+
+  .people {
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    margin-left: 30px;
+    margin-top: -25px;
+    font-size: large;
+    width: 85%;
+  }
+
+  .newchat{
+    display: block;
+    align-items: center;
+    padding: 5px;
+    margin-left:300px;
+    margin-top: 10px;
+    font-size: large;
+    width: 70%;
+  }
+  .logo {
+    align-content: center;
+    margin-left: 135px;
+  }
+  .welcome {
+    margin-left: -50px;
+  }
+
+  .welcome h2 {
+    margin-left: 45px;
+  }
+
+  .welcome p{
+    color: lightslategrey;
+    margin-top: -10px;
+  }
+
+  div.card1{
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    border-color: lightgray;
+    border-radius: 5px 5px 0 0;
+    background-color: white;
+    width: 30%;
+    padding: 5px;
+    margin-right: 5px;
+  }
+  div.card2 {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    border-color: lightgray;
+    border-radius: 5px 5px 0 0;
+    background-color: white;
+    width: 30%;
+    padding: 5px;
+    margin-right: 5px;
+  }
+
+  div.card3 {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    border-color: lightgray;
+    border-radius: 5px 5px 0 0;
+    background-color: white;
+    width: 30%;
+    padding: 5px;
+    margin-right: 5px;
+  }
+
+  div.card1:hover, div.card2:hover, div.card3:hover {
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .cards {
+    padding: 2px;
+    margin-left: 35px;
+    border-radius: 15px;
+    display: inline-flex;
+    justify-content: center;
+  }
+
+  div.card1 h3, div.card2 h3, div.card3 h3 {
+    text-align: center;
+    color: lightslategray;
+  }
+
+  div.card1 p, div.card2 p, div.card3 p {
+    text-align: center;
+    color: #555;
+  }
+
+  .chat {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space;
+    gap: 10px;
+    margin-top: 10px;
+    margin-left: 325px;
+    width: 72%;
+    text-align: right;
+    margin-bottom : 50px;
+  }
+
+  .open {
+    margin-left: -110px;
+    background-color: #f1f1f1;
+    border-radius: 50%;
+    font-size: 25px;
+    padding: 7px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    margin-right: -108px;
+  }
+
+  .chatopen {
+    background-color: #0474ea;
+    color: white;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    height: auto;
+    width: 70%;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .chatopen p{
+    color: white;
+    font-size: 15px;
+    margin-top: 4px ;
+  }
+
+  .chatopen:hover {
+    background-color: #035bbd;
+  }
+
+  .close {
+    width: auto;
+    height: auto;
+    padding: 2px;
+    margin-top: -30px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space;
+    gap: 10px;
+    text-align: left;
+    margin-left: -55px;
+  }
+
+  .robot {
+    margin-left: -15px;
+    background-color: #0474ea;
+    color: white;
+    border-radius: 50%;
+    font-size: 25px;
+    padding: 7px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    margin-right: 10px;
+    margin-top: 1px;
+  }
+
+  .chatreply {
+    width: auto;
+    height: auto;
+    background-color: #f1f1f1;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    margin-top: -10px;
+    margin-left: -8px;
+  }
+
+  .chatreply h2 {
+    text-align: left;
+    margin-top: -20px;
+  }
+
+  .tab-panel {
+    padding: 80px;
+    background-color: rgb(229, 239, 246);
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    margin-left: 0.5px;
+    margin-top: 0.3px;
+    display: none;
+    margin-right: -12px;
+    z-index: 2;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .tab-panel.active{
+    display: block;
+    height: auto;
+  }
+
+  div.content-area {
+    display: none;
+  }
+
+  div.content-area.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+              from { opacity: 0; transform: translateY(10px); }
+              to { opacity: 1; transform: translateY(0); }
+          }
+
+  .bottom {
+    width: 100%;
+    background-color: rgb(229, 239, 246);
+    padding: 10px;
+    text-align: center;
+    font-size: 15px;
+    color: #555;
+    margin-top: 20px;
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-top-color: lightgray;
+  }
+
+
+  /* User messages inside .chatopen */
+  .user-timestamp {
+      display: block;
+      font-size: 0.7em;
+      color: #b3d4fc;
+      text-align: right;
+      margin-top: 4px;
+      margin-right: 10px;
+      position: relative;
+      bottom: 10px;
+      left: 10px;
+      font-style: italic;
+      margin-left: auto;
+  }
+
+  /* Bot messages inside .chatreply */
+  .bot-timestamp {
+      display: block;
+      font-size: 0.7em;
+      color: #777;
+      text-align: right;
+      margin-top: 4px;
+      font-style: italic;
+  }
+
+  #messageTab.tab-panel {
+    min-height: 400px;
+    height: auto;
+  }
+
+/* === Responsive Adjustments for Dual Monitors === */
+
+/* Make main layout adapt to screen width */
+.contentheader {
+  width: calc(100% - 18.5vw); /* replaces fixed margins with relative space */
+  margin-left: 19vw;
+  margin-right: 6vw;
+}
+
+.sidebar {
+  width: 19vw; /* dynamic sidebar width */
+  min-width: 250px; /* keep a min size for usability */
+}
+
+div.content {
+  margin-left: 18vw; /* align with sidebar */
+  width: calc(100% - 18vw);
+}
+
+/* Search container positioning responsive */
+.search-container {
+  margin-left: 18vw;
+  width: calc(100% - 18vw);
+}
+
+/* Card layout auto-adjust */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cards > div {
+  flex: 1 1 300px; /* cards shrink/grow as needed */
+  max-width: 30%;
+}
+
+/* Chat container */
+.chat {
+  margin-left: 16vw;
+  width: calc(100% - 18vw);
+}
+
+/* === Chat Right-Edge Alignment === */
+.chat {
+  margin-left: auto;
+  margin-right: -2.4vw;
+  width: auto;
+  max-width: calc(100% - 18vw); /* keeps it from overflowing when sidebar is present */
+  display: flex;
+  justify-content: flex-end; /* push chat bubbles to the right */
+}
+
+.chatopen {
+  width: 40vw; /* so it adapts to message length */
+  max-width: 80%; /* prevents ultra-wide bubbles */
+  margin-left: 25vw; /* push to right */
+  margin-right: 0;
+}
+
+.open {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.search-container {
+  position: fixed;
+  top: 1355px; /* adjust as needed */
+  left: 0; /* aligns with sidebar */
+  width: calc(100% - 18vw);
+  z-index: 1;
+}
+
+#messageTab.tab-panel {
+  min-height: 35vw;
+  height: auto;
+
+}
+
+.tab-panel {
+  min-height: 35vw;
+  height: auto;
+}
+
+.newchat {
+  margin-left: 29vw; /* aligns with sidebar */
+  width: calc(100% - 18vw);
+  max-width: 70%; /* prevents overflow */
+}
+
+#messageTab {
+  max-height: auto;
+  overflow-y: auto;
+  height: 400px;
+}
+
+/* Responsive breakpoints */
+@media screen and (max-width: 1400px) {
+  .contentheader {
+    width: calc(100% - 25.9vw);
+    margin-left: 25vw;
+    margin-right: 1vw
+  }
+  .sidebar {
+    width: 25vw;
+  }
+
+  #messageTab.tab-panel {
+    height: auto;
+    min-height: 400px;
+  }
+
+  div.content {
+    margin-left: 21vw;
+    width: calc(100% - 23.5vw);
+    height: auto;
+    margin-top: -1vw;
+  }
+
+  .newchat {
+    margin-left: 21vw;
+    width: calc(100% - 24vw);
+    max-width: 70%;
+    margin-top: 0;
+  }
+
+  .search-container {
+    position: fixed;
+    top: 80vw; /* adjust as needed */
+    left: 7vw; /* aligns with sidebar */
+  }
+
+  .search-container input[type="text"] {
+    width: 80%; /* stretch further */
+  }
+
+  .search {
+    width: 5%; /* slightly bigger button */
+  }
+
+  .tab-panel {
+    margin-left: 2.5vw;
+    min-height: 400px;
+    height: auto;
+  }
+
+  .chatopen {
+    width: 42vw; /* so it adapts to message length */
+    max-width: 100%; /* prevents ultra-wide bubbles */
+    margin-left: -4vw; /* push to right */
+    margin-right: 0;
+  }
+
+  .chat {
+    margin-left: 26vw;
+    width: calc(100% - 20vw);
+    max-width: 85%;
+    display: flex;
+    justify-content: flex-end; /* push chat bubbles to the right */
+  }
+
+  .open {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .button {
+    width: 100%;
+    margin-left: 1%;
+    margin-right: 5%;
+  }
+
+  .people {
+    margin-left: 0;
+    width: 85%;
+    padding-left: 10px;
+    font-size: large;
+  }
+
+  .tablinks {
+    width: 95%;
+    padding: 20px;
+    margin-left: 0.5vw;
+    margin-right: 0;
+    text-align: left; /* center text for smaller screens */
+    height: 3vw;
+    font-size: 14px; /* adjust font size for readability */
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .contentheader,
+  div.content,
+  .search-container,
+  .chat {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 70%;
+    height: auto;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .cards > div {
+    max-width: 100%;
+  }
+}
+
+/* === Dual-Screen Wide Layout Search Bar === */
+@media screen and (min-width: 1800px) {
+  .search-container input[type="text"] {
+    width: 90%; /* stretch further */
+  }
+  .search {
+    width: 6%; /* slightly bigger button */
+  }
+  .search-container {
+    position: fixed;
+    top: 67vw; /* adjust as needed */
+    left: 1vw; /* aligns with sidebar */
+  }
+  .tab-panel {
+    margin-left: 0.5vw;
+    min-height: 1350px;
+    height: auto;
+  }
+  .contentheader {
+    width: calc(100% - 19.6vw);
+    margin-left: 19vw;
+    margin-right: 1vw
+  }
+  div.content {
+    margin-left: 17.9vw;
+    width: calc(100% - 19vw);
+    height: auto;
+    margin-top: -1vw;
+  }
+
+}

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src=scripts.js></script>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebarheader">
+        <h1><i class="bi bi-stripe" style="font-size: 25px; color: #0474ea;"></i> SAP Assistant</h1>
+        <button class="button active" data-tab="area"><i class="bi bi-plus"></i>New Chat</button></a>
+    </div>
+
+    <p> </p>
+
+    <div class="people"><i class="bi bi-people" style="font-size: 25px; color: #0474ea; margin-right: 5px;"></i> <p>User Management Keywords</p></div>
+
+    <p></p>
+        <div class="sidebarlinks">
+            <button class="tablinks" data-tab="Password" style="margin-top: -25px;">
+                <span class="button-text"><i class="bi bi-chat" style="margin-right: 5px;"></i>Password Reset</span></button>
+            <button class="tablinks" data-tab="Agreement">
+                <span class="button-text"><i class="bi bi-chat" style="margin-right: 5px;"></i>Agreement|Legacy|Contract</span></button>
+            <button class="tablinks" data-tab="Purchase" >
+                <span class="button-text"><i class="bi bi-chat" style="margin-right: 5px;"></i>PR|Purchase|Requisition|Error|Report</span></button>
+            <button class="tablinks" data-tab="Statement">
+                <span class="button-text"><i class="bi bi-chat" style="margin-right: 5px;"></i>Material Number|Statement</span></button>
+            <button class="tablinks" data-tab="Printer">
+                <span class="button-text"><i class="bi bi-chat" style="margin-right: 5px;"></i>Printer Error|Device Not Found</span></button>
+            <button class="tablinks" data-tab="WorkOrder">
+                <span class="button-text"><i class="bi bi-chat" style="margin-right: 5px;"></i>Work Order|Work Number</span></button>
+            <button class="tablinks" data-tab="Assignment" style="height: 4.5vw;">
+                <span class="button-text"><i class="bi bi-chat" style="margin-right: 5px;"></i>Assignment End Date|AED|Validity Start|Validity End</span></button>
+        </div>
+    </div>
+
+
+        <div class="contentheader">
+            <h1>SAP User Management Assistant</h1>
+            <h3>Ask me anythng about SAP User management, roles, and authorization</h3>
+        </div>
+    <div class="content">
+        <div id="area" class="tab-panel active">
+            <div class="newchat">
+                <div class="logo">
+                    <i class="bi bi-person-circle" style="font-size: 40px; color: #0474ea;"></i>
+                </div>
+                <div class="welcome">
+                    <h2>Welcome to SAP Assistant</h2>
+                    <p>Select a FAQ from the sidebar or ask your own question</p>
+                </div>
+            </div>
+                <div class="cards">
+                    <div class="card1">
+                        <i class="bi bi-lock" style="font-size: 20px; color: #0474ea;"></i>
+                        <h3><b>Authorization</b></h3>
+                        <p>Learn about SAP role-based access control</p>
+                    </div>
+                    <div class="card2">
+                        <i class="bi bi-shield" style="font-size: 20px; color: #0474ea;"></i>
+                        <h3><b>Security</b></h3>
+                        <p>Password Policies and Security settings</p>
+                    </div>
+                    <div class="card3">
+                        <i class="bi bi-people" style="font-size: 20px; color: #0474ea;"></i>
+                        <h3><b>User Types</b></h3>
+                        <p>Different SAP User categories</p>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <p><i class="bi bi-chat" style="margin-right: 2px;"></i>Ask me anything! I'm here to help with your SAP User Management questions.</p>
+                </div>
+        </div>
+        <div class="tab-content">
+            <div id="Password" class="tab-panel">
+                <div class="chat">
+                    <div class="chatopen">
+                        <p>How do I change my Password?</p>
+                    </div>
+                    <div class="open">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+                <div class="close">
+                    <div class="robot">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="chatreply">
+                        <h1>How To Request For SAP GUI Password</h1>
+                        <h2>Password Reset Instructions.</h2>
+                        <p><b>Instructions Introduction.</b></p>
+                        <p>This solution needs to be applied in case user experience following issues and errors.</p>
+                        <ol>
+                            <li>User cannot logon; Incorrect username and password.</li>
+                            <li>User cannot logon; error password has expired.</li>
+                            <li>User cannot logon, error too many attempts.</li>
+                        </ol>
+                        <p><b>Password Reset Instructions.</b></p>
+                        <p><b>Step 1:</b> Please provide your user id.</p>
+                        <p><b>Step 2:</b> Please provide your email address.</p>
+                        <p><b>Step 3:</b> Which of the Client is it P10 (Production System) or A10 (Acceptance System).?</p>
+                        <p></p>
+                        <p><b>Step 4:</b> Use the following temporary password to logon.</p>
+                        <p><b>Step 5:</b> Please find the Password as requested to login to P10.</p>
+                        <p>User: xxxxxxxxxx</p>
+                        <p>Password: ..............</p>
+                        <p><b>Step 6:</b> Please logon with your User ID and above initial password.</p>
+                        <p> </p>
+                        <p><b>Password Guidelines (Application dependent.)</b></p>
+                        <ul>
+                            <li>Initial password to be changed upon first time login.</li>
+                            <li>Password to be changed every 30 days.</li>
+                            <li>Minimum password length is 8 characters.</li>
+                            <li>Password must have combination of: Uppercase, lowercase, number and special character.</li>
+                            <li>Not possible to re-use last password.</li>
+                            <li>Account will be locked upon 3 invalid log-on attempts.</li>
+                        </ul>
+                        <p></p>
+                        <p><b>Kindly note:</b></p>
+                        <p style="color: red;">The system will automatically LOCK your account if not logged on within 15 days and delete if unused for 30 days from date of creation.</p>
+                        <p style="color:red;">Inactive accounts are locked in 90 days and deleted in 120 days, please endeavour to change password every 30 days.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="Agreement" class="tab-panel">
+                <div class="chat">
+                    <div class="chatopen">
+                        <p>How to I retrieve agreement number from legacy contract number in SAP?</p>
+                    </div>
+                    <div class="open">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+                <div class="close">
+                    <div class="robot">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="chatreply">
+                        <h1>How to get agreement number form legacy contract number</h1>
+                        <h2>Instructions</h2>
+                        <p><b>Step 1:</b> Log on to SAP GUI with your User ID and Password</p>
+                        <img src="Pictures/Agreement 1.jpg" alt="SAP Login" style="width: 100%; height: auto;">
+                        <p><b>Step 2:</b> Enter the Transaction Search Window type the code <b>ME33K - Display Contract</b> in the command field and press Enter.</p>
+                        <img src="Pictures/Agreement 2.jpg" alt="ME33K Transaction" style="width: 100%; height: auto;">
+                        <p><b>Step 3:</b> Click on the in Agreement, click on Radio Button</p>
+                        <p><b>Step 4:</b> Choose Purchasing Document per legacy contract</p>
+                        <p><b>Step 5:</b> Input the legacy contract number</p>
+                        <p><b>Step 6:</b> Start Search</p>
+                        <p><b>Step 7:</b> The last number is the Agreement number</p>
+                        <img src="Pictures/Agreement 3.jpg" alt="Agreement Number" style="width: 100%; height: auto;">
+                    </div>
+                </div>
+            </div>
+            <div id="Purchase" class="tab-panel">
+                <div class="chat">
+                    <div class="chatopen">
+                        <p>How do I create a Purchase Requisition?</p>
+                    </div>
+                    <div class="open">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+                <div class="close">
+                    <div class="robot">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="chatreply">
+                        <h1>How to Run PR Error Report</h1>
+                        <h2>Instructions</h2>
+                        <p><b>Step 1:</b> Log on to SAP GUI with your User ID and Password</p>
+                        <p><b>Step 2:</b> Enter the Transaction Search Window type the code <b>ZCR_PR_ERROR</b> in the command field and press <img src="Pictures/green tick.jpg" style="width: auto; height: auto;".></p>
+                        <img src="Pictures/purchase 1.jpg" alt="SAP Login" style="width: 100%; height: auto;">
+                        <p><b>Step 3:</b> Input Purchasing organization, vendor, purchasing group plant, execute.</p>
+                        <img src="Pictures/puchase 2.jpg" alt="ME51N Transaction" style="width: 100%; height: auto;">
+                        <p><b>Step 4:</b> Click on Save to create the Purchase Requisition.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="Statement" class="tab-panel">
+                <div class="chat">
+                    <div class="chatopen">
+                        <p>How do I know the plant and statement material number is on?</p>
+                    </div>
+                    <div class="open">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+                <div class="close">
+                    <div class="robot">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="chatreply">
+                        <h1>How to know The Plant And Statement Material Number Is On</h1>
+                        <h2>Instructions</h2>
+                        <p><b>Step 1:</b> Log on to SAP GUI with your User ID and Password</p>
+                        <p><b>Step 2:</b> Enter the Transaction Search Window type the code <b>ME33K - Display Material</b> in the command field and press <img src="Pictures/green tick.jpg" style="width: auto; height: auto;".>.</p>
+                        <img src="Pictures/statement 1.png" alt="SAP Login" style="width: 100%; height: auto;">
+                        <p><b>Step 3:</b> Input the Agreement Number.</p>
+                        <img src="Pictures/statement 2.jpg" alt="MM03 Transaction" style="width: 100%; height: auto;">
+                        <p><b>Step 4:</b> Click on the Radio Button.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="Printer" class="tab-panel">
+                <div class="chat">
+                    <div class="chatopen">
+                        <p>How do I resolve Printer Errors?</p>
+                    </div>
+                    <div class="open">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+                <div class="close">
+                    <div class="robot">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="chatreply">
+                        <h1>How To Activate Printing Option In SAP</h1>
+                        <h2>Instructions</h2>
+                        <p><b>Step 1:</b> Log on to SAP GUI with your User ID and Password</p>
+                        <p><b>Step 2:</b> Enter the Transaction Search Window type the code <b>SU3</b> in the command field and press <img src="Pictures/green tick.jpg" style="width: auto; height: auto;".>.</p>
+                        <img src="Pictures/printer 1.jpg" alt="SAP Login" style="   width: 100%; height: auto;">
+                        <p><b>Step 3:</b> Click on Default.</p>
+                        <img src="Pictures/printer 2.jpg" alt="SU3 Transaction" style="width: 100%; height: auto;">
+                        <p><b>Step 4:</b> Click on Decimal Notaton choose 1,234,567.89 as circled Output Device LOCL.</p>
+                        <p><b>Step 5:</b> Enter the name(Output Device LOCL) and Location (Personal Time Zone/Time Zone WAT).</p>
+                        <p><b>Step 6:</b> Click on the Radio Button to choose country of your choice.</p>
+                        <p><b>Step 7:</b> The printer is now activated and can be used for printing.</p>
+                        <p><b>Note:</b> If you encounter any issues with the printer,  please contact your system administrator for assistance.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="WorkOrder" class="tab-panel">
+                <div class="chat">
+                    <div class="chatopen">
+                        <p>How do I check for Work Order Number?</p>
+                    </div>
+                    <div class="open">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+                <div class="close">
+                    <div class="robot">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="chatreply">
+                        <h1>How To Check For Work Order Number</h1>
+                        <h2>Instructions</h2>       
+                        <p><b>Step 1:</b> Log on to SAP GUI with your User ID and Password</p>
+                        <p><b>Step 2:</b> Enter the Transaction Search Window type the code <b>IW33</b> in the command field and press <img src="Pictures/green tick.jpg" style="width: auto; height: auto;".>.</p>    
+                        <img src="Pictures/workorder 1.jpg" alt="SAP Login" style="width: 100%; height: auto;">
+                        <p><b>Step 3:</b> Input the Work Order Number.</p>
+                        <img src="Pictures/workorder 2.jpg" alt="IW33 Transaction" style="width: 100%; height: auto;">
+                        <p><b>Step 4:</b> Click on the Radio Button.</p>
+                        <img src="Pictures/workorder 3.jpg" alt="IW33 Transaction" style="width: 100%; height: auto;">
+                        <p><b>Step 5:</b> Click on the Execute button.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="Assignment" class="tab-panel">
+                <div class="chat">
+                    <div class="chatopen">
+                        <p>How do I check my Contract End Date?</p>
+                    </div>
+                    <div class="open">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+                <div class="close">
+                    <div class="robot">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="chatreply">
+                        <h1>How To Check Assignment End Date</h1>
+                        <h2>Instructions</h2>
+                        <p><b>Step 1:</b> Log on to SAP GUI with your User ID and Password</p>
+                        <p><b>Step 2:</b> Enter the Transaction Search Window type the code <b>ME33K</b> in the command field and press <img src="Pictures/green tick.jpg" style="width: auto; height: auto;".>.</p>
+                        <img src="Pictures/assignment 1.jpg" alt="SAP Login" style="    width: 100%; height: auto;">
+                        <p><b>Step 3:</b> Click on the marked Radio Button.</p>       
+                        <img src="Pictures/assignment 2.jpg" alt="PA20 Transaction" style="width: 100%; height: auto;">
+                        <p><b>Step 4:</b> Choose Purchasing Documents per Legacy Contract.</p>
+                        <p><b>Step 5:</b> Input the Legacy Contract Number.</p>
+                        <img src="Pictures/assignment 3.jpg" alt="PA20 Transaction" style="width: 100%; height: auto;">
+                        <p><b>Step 6:</b> Click on Start Search, scroll down and double click on the last Purchase Document Number.</p>
+                        <img src="Pictures/assignment 4.jpg" alt="PA20 Transaction" style="width: 100%; height: auto;">
+                        <p><b>Step 7:</b> Click on Header Details, it will display.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="messageTab" class="tab-panel">
+                    <!-- this is empty for a reason-->
+            </div>
+        <div class="search-container">
+            <input id="messageInput" type="text" placeholder="Ask me about SAP User Management...." name="search">
+            <button class="search" id="sendBtn" type="submit" data-tab="messageTab">
+                <i class="bi bi-send-fill"></i></button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

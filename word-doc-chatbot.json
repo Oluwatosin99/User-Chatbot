@@ -1,0 +1,84 @@
+{
+  "name": "Word Doc Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "word-doc-chatbot",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "Webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "const mammoth = require('mammoth');\n\nasync function extractText() {\n  // Example assumes you uploaded a Word doc to binary property \"data\"\n  const binaryData = $binary?.data?.data;\n  if (!binaryData) {\n    return [{ json: { extractedText: \"\", question: $json.question } }];\n  }\n\n  const buffer = Buffer.from(binaryData, 'base64');\n\n  try {\n    const result = await mammoth.extractRawText({ buffer });\n    return [{ json: { extractedText: result.value, question: $json.question } }];\n  } catch (error) {\n    return [{ json: { extractedText: \"\", error: error.message, question: $json.question } }];\n  }\n}\n\nreturn extractText();"
+      },
+      "id": "ExtractDoc",
+      "name": "Extract Doc Text",
+      "type": "n8n-nodes-base.functionItem",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "const question = $json[\"question\"] || \"\";\nconst text = $json[\"extractedText\"] || \"\";\n\nif (!text) {\n  return [{ json: { answer: \"Sorry, no document text available.\" } }];\n}\n\nconst keywords = question.toLowerCase().match(/\\w+/g) || [];\n\nlet snippet = \"Sorry, I couldn't find an answer in the document.\";\n\nfor (const keyword of keywords) {\n  const idx = text.toLowerCase().indexOf(keyword);\n  if (idx !== -1) {\n    const snippetLength = 100;\n    const start = Math.max(0, idx - snippetLength);\n    const end = Math.min(text.length, idx + snippetLength);\n    snippet = \"...\" + text.substring(start, end) + \"...\";\n    break;\n  }\n}\n\nreturn [{ json: { answer: snippet } }];"
+      },
+      "id": "FindAnswer",
+      "name": "Find Answer",
+      "type": "n8n-nodes-base.functionItem",
+      "typeVersion": 1,
+      "position": [800, 300]
+    },
+    {
+      "parameters": {},
+      "id": "WebhookResponse",
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1100, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract Doc Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Doc Text": {
+      "main": [
+        [
+          {
+            "node": "Find Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Answer": {
+      "main": [
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "id": "word-doc-chatbot"
+}

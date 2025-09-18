@@ -1,0 +1,268 @@
+{
+  "name": "Output + iMAGE",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "274d4c93-a8b7-4a60-acd7-0302073e3bf3",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -112,
+        16
+      ],
+      "id": "50c3cc86-803f-4ae1-b8e7-93a08f659062",
+      "name": "Webhook",
+      "webhookId": "274d4c93-a8b7-4a60-acd7-0302073e3bf3"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/files/Knowledge Base for SAP Chatbot.pdf",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        112,
+        16
+      ],
+      "id": "8fcb2e0a-fb46-490b-877b-8007157042d6",
+      "name": "Read/Write Files from Disk",
+      "alwaysOutputData": false,
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "enableResponseOutput": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1904,
+        16
+      ],
+      "id": "cea22735-01b9-4786-85e2-c0163f506d46",
+      "name": "Respond to Webhook",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the first item (best match)\nconst data = $input.first().json.data[0];\n\n// Turn into a single string response\nconst response = `\nQuestion: ${data.question || \"\"}\nAnswer: ${data.answer || \"\"}\nDescription: ${data.description || \"\"}\n`;\n\n// Return as JSON so Webhook Response can use {{ $json }}\nreturn [\n  {\n    json: {\n      response: response.trim()\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        16
+      ],
+      "id": "80808511-2dc1-481e-87d1-beec7ab6d523",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1232,
+        16
+      ],
+      "id": "d5bf2193-43c9-4e08-bb8b-6926f35fe34d",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $input.first().json.response || \"\";\n\n// Escape for JSON safety (\\\\n not raw \\n)\nconst safeText = rawText\n  .toString()\n  .replace(/\\r/g, \"\")\n\nreturn {\n  json: {\n    answer: safeText\n  }\n};\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        16
+      ],
+      "id": "0d4577b1-775b-499c-a3d4-ecfc0a568578",
+      "name": "Code4"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1) Get user question from webhook\nconst userQuestion = $('Webhook').first().json.body.question;\n\n// 2) Similarity with safeguards\nfunction similarity(a, b) {\n  if (typeof a !== 'string' || typeof b !== 'string') return 0;\n  a = a.toLowerCase();\n  b = b.toLowerCase();\n  if (a === b) return 1;\n  if (a.includes(b) || b.includes(a)) return 0.9;\n\n  // Jaccard fallback\n  const setA = new Set(a.split(/\\s+/).filter(Boolean));\n  const setB = new Set(b.split(/\\s+/).filter(Boolean));\n  const intersection = new Set([...setA].filter(x => setB.has(x)));\n  return intersection.size / Math.max(setA.size, setB.size);\n}\n\n// 3) Helpers to read fields regardless of nesting\nfunction pickQuestion(it) {\n  return it?.question\n      ?? it?.data?.question\n      ?? it?.json?.question\n      ?? it?.json?.data?.question\n      ?? it?.text\n      ?? it?.json?.text\n      ?? null;\n}\n\nfunction unwrapQA(it) {\n  return {\n    question:\n      it?.question ?? it?.data?.question ?? it?.json?.question ?? it?.json?.data?.question ?? null,\n    answer:\n      it?.answer ?? it?.data?.answer ?? it?.json?.answer ?? it?.json?.data?.answer ?? null,\n    description:\n      it?.description ?? it?.data?.description ?? it?.json?.description ?? it?.json?.data?.description ?? null,\n  };\n}\n\n// 4) Find the best match across ALL incoming items (your 7 chunks)\nlet bestItem = null;\nlet bestScore = -1;\n\nfor (const item of $input.all()) {\n  const q = pickQuestion(item);\n  const score = similarity(userQuestion, q);\n  if (score > bestScore) {\n    bestScore = score;\n    bestItem = item;\n  }\n}\n\n// 5) Return ONLY the best chunk (unwrapped), plus the score\nif (bestItem) {\n  const qa = unwrapQA(bestItem);\n\n  // If your data is just a string chunk with no Q/A fields, fallback to returning the raw text\n  if (!qa.question && !qa.answer && !qa.description) {\n    return [{ json: { text: String(bestItem), matchScore: bestScore } }];\n  }\n\n  return [\n    {\n      json: {\n        question: qa.question,\n        answer: qa.answer,\n        description: qa.description,\n        matchScore: bestScore\n      }\n    }\n  ];\n}\n\nreturn [{ json: { error: 'No matching question found' } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1008,
+        16
+      ],
+      "id": "9396c75a-1caa-426e-9e4e-978679a31488",
+      "name": "Match Chunk with question"
+    },
+    {
+      "parameters": {
+        "operation": "Convert from PDF",
+        "url": "https://drive.google.com/file/d/17Z9qxBcfA2MOdlGfKUOa1OS0p-AE0uNE/view?usp=drive_link",
+        "convertType": "toHtml",
+        "advancedOptions": {}
+      },
+      "type": "n8n-nodes-pdfco.PDFco Api",
+      "typeVersion": 1,
+      "position": [
+        336,
+        16
+      ],
+      "id": "ad096988-4128-4cc0-98a0-e57f2228cef6",
+      "name": "PDFco Api",
+      "credentials": {
+        "pdfcoApi": {
+          "id": "DrMjMVyrR54b6tcs",
+          "name": "PDF.co account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let htmlContent = $input.first().json.body || \"\";\n\n// Fix: remove \"file:///\" before data: URIs\nhtmlContent = htmlContent.replace(/src=[\"']file:\\/\\/\\/data:/g, 'src=\"data:');\n\nreturn [\n  {\n    json: {\n      fixedHtml: htmlContent\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        16
+      ],
+      "id": "1d7088e7-f955-4d00-bc5e-93896e83f3ca",
+      "name": "Removing file///"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawHtml = $input.first().json.fixedHtml;\n\n// Step 1: Normalize HTML and fix images\nlet text = rawHtml\n  // Convert <br> and </p> to newlines\n  .replace(/<br\\s*\\/?>/gi, \"\\n\")\n  .replace(/<\\/p>/gi, \"\\n\")\n  // Remove all other HTML tags except <img>\n  .replace(/<(?!img\\b)[^>]+>/gi, \"\")\n  // Normalize line breaks\n  .replace(/\\r\\n/g, \"\\n\")\n  .replace(/\\n\\s*\\n+/g, \"\\n\")\n  .trim();\n\n// Step 2: Split by Question\nlet rawChunks = text.split(/Question:/i).map(t => t.trim()).filter(Boolean);\n\n// Step 3: Map each chunk into structured Q&A\nlet chunks = rawChunks.map(chunk => {\n  // Extract Question (everything before Answer:)\n  const questionMatch = chunk.match(/([\\s\\S]*?)(?=Answer:)/i);\n  const questionRaw = questionMatch ? questionMatch[1].trim() : \"\";\n\n  let answerRaw = \"\";\n  let descriptionRaw = \"\";\n\n  // Extract Answer (everything after Answer: and before Description)\n  const answerMatch = chunk.match(/Answer:([\\s\\S]*)/i);\n  if (answerMatch) {\n    const fullAnswer = answerMatch[1].trim();\n    const parts = fullAnswer.split(/Description/i);\n    answerRaw = parts[0].trim();\n    descriptionRaw = parts[1] ? parts[1].trim() : \"\";\n  }\n\n  return {\n    json: {\n      question: questionRaw,\n      answer: answerRaw,\n      description: descriptionRaw\n    }\n  };\n});\n\n// Step 4: Keep only non-empty chunks and limit to 7\nchunks = chunks.filter(c =>\n  (c.json.question && c.json.question.length > 0) ||\n  (c.json.answer && c.json.answer.length > 0)\n);\n\nif (chunks.length > 7) chunks = chunks.slice(0, 7);\n\n// Step 5: Return array for n8n\nreturn chunks;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        16
+      ],
+      "id": "79bdd416-57f6-4103-8fab-ee4820a5c8fe",
+      "name": "Into Chunks"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "PDFco Api",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Code4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code4": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match Chunk with question": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDFco Api": {
+      "main": [
+        [
+          {
+            "node": "Removing file///",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Removing file///": {
+      "main": [
+        [
+          {
+            "node": "Into Chunks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Into Chunks": {
+      "main": [
+        [
+          {
+            "node": "Match Chunk with question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a2f7f766-bf3c-4a39-9103-a1f9043b016e",
+  "meta": {
+    "instanceId": "558d88703fb65b2d0e44613bc35916258b0f0bf983c5d4730c00c424b77ca36a"
+  },
+  "id": "nuKzjcqtruRm4b2U",
+  "tags": []
+}
